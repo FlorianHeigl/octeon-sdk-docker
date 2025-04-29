@@ -12,8 +12,7 @@ RUN yum -y install perl
 RUN yum -y install pciutils strace screen
 
 # fuer uboot und einige andere sachen
-dd
-RUN yum -y gcc libgnat gcc-gnat libmudflap-devel libgcc cpp gcc-c++ libgnat-devel libmudflap libstdc++-docs libstdc++ libgomp libstdc++-devel
+RUN yum -y install gcc libgnat gcc-gnat libmudflap-devel libgcc cpp gcc-c++ libgnat-devel libmudflap libstdc++-docs libstdc++ libgomp libstdc++-devel
 
 # fuer embedded rootfs (buildroot-a-like)
 RUN yum -y install e2fsprogs flex flex-devel xz-lzma-compat dosfstools
@@ -37,12 +36,14 @@ RUN yum clean all
 RUN mkdir /tftpboot
 
 # add host tools to fixed location
-COPY octeon-sdk-51/host /usr/local/Cavium_Networks/host
+# not possible for main image without already having a build
+#COPY octeon-sdk-51/host /usr/local/Cavium_Networks/host
 # point mount at SDK host directory
 ENV PATH="$PATH:/usr/local/Cavium_Networks/host/bin"
 
 # load recent firmware files
-COPY firmware /root/firmware
+# not possible for main image without already having a build
+#COPY firmware /root/firmware
 
 ENV OCTEON_REMOTE_PROTOCOL=PCI:0
 ENV OCTEON_ROOT=/usr/local/octeon-sdk
