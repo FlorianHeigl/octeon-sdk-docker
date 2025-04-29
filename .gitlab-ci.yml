@@ -27,6 +27,7 @@ build:
   stage: build
   script:
     - echo "$CI_SERVER_TLS_CA_FILE" > /etc/ssl/certs/ca-gitlab.int.tinker.site.crt || exit
+    - echo "$CI_SERVER_TLS_CA_FILE" > /certs/client/ca.pem
     - docker build --pull -t $CONTAINER_TEST_IMAGE .
     - docker push $CONTAINER_TEST_IMAGE
      
