@@ -4,6 +4,8 @@ default:
     - docker:20.10.16-dind
   before_script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
+  tags:
+    - docker
 
 
 stages:
