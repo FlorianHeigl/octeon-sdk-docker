@@ -45,12 +45,13 @@ ENV PATH="$PATH:/usr/local/Cavium_Networks/host/bin"
 COPY firmware /root/firmware
 
 ENV OCTEON_REMOTE_PROTOCOL=PCI:0
-# und OCTEON_ROOT
-# und OCTEON_MODEL
-# und . env-setup - beim start
+ENV OCTEON_ROOT=/usr/local/octeon-sdk
+ENV OCTEON_MODEL=CN23XX
+# und . env-setup OCTEON_MODEL=CN23XX - beim start
 # das alles dann am besten in screenrc haben, und wirklich einen screen dockern
 
 # kernel buld braucht CFLAGS=-D_GNU_SOURCE - auch in SL6
 
+# No point in attaching to console since it will die on oct-remote-reset
 #CMD [ "/usr/local/octeon-sdk/bin/oct-remote-console", "0" ]
 ENTRYPOINT ["tail", "-f", "/dev/null"]
