@@ -1,0 +1,56 @@
+#FROM sl:6
+FROM quay.io/pypa/manylinux2010_x86_64
+
+# switch over to archive repo
+RUN rm /etc/yum.repos.d/*.repo
+COPY cern-sl6.repo /etc/yum.repos.d
+RUN yum makecache fast
+
+# install perl for use by env-setup
+RUN yum -y install perl 
+# install helpers (screen for console wrapping)
+RUN yum -y install pciutils strace screen
+
+# fuer uboot und einige andere sachen
+dd
+RUN yum -y gcc libgnat gcc-gnat libmudflap-devel libgcc cpp gcc-c++ libgnat-devel libmudflap libstdc++-docs libstdc++ libgomp libstdc++-devel
+
+# fuer embedded rootfs (buildroot-a-like)
+RUN yum -y install e2fsprogs flex flex-devel xz-lzma-compat dosfstools
+# fuer diskimage etc.
+# pigz
+RUN yum -y install https://rpmfind.net/linux/dag/redhat/el6/en/x86_64/dag/RPMS/pigz-2.1.6-1.el6.rf.x86_64.rpm
+
+# kernel build deps
+RUN yum -y install bc libuuid-devel ncurses-devel uuid-devel wget
+# das muss an einen SDK pfad, was tun?
+#  buildtarget ordner
+# wget -O /usr/local/octeon-sdk/linux/embedded_rootfs/storage/linuxptp-1.7.1.tgz 'https://master.dl.sourceforge.net/project/linuxptp/v1.7/linuxptp-1.7.1.tgz?viasf=1'
+# es erwartet 1.7 aber 1.7.1 klingt besser. Makefile angepasst
+# /usr/local/octeon-sdk/linux/embedded_rootfs/pkg_makefiles/linuxptp.mk
+
+
+# install's done
+RUN yum clean all
+
+# /tftpboot sollte reingemounted werden
+RUN mkdir /tftpboot
+
+# add host tools to fixed location
+COPY octeon-sdk-51/host /usr/local/Cavium_Networks/host
+# point mount at SDK host directory
+ENV PATH="$PATH:/usr/local/Cavium_Networks/host/bin"
+
+# load recent firmware files
+COPY firmware /root/firmware
+
+ENV OCTEON_REMOTE_PROTOCOL=PCI:0
+# und OCTEON_ROOT
+# und OCTEON_MODEL
+# und . env-setup - beim start
+# das alles dann am besten in screenrc haben, und wirklich einen screen dockern
+
+# kernel buld braucht CFLAGS=-D_GNU_SOURCE - auch in SL6
+
+#CMD [ "/usr/local/octeon-sdk/bin/oct-remote-console", "0" ]
+ENTRYPOINT ["tail", "-f", "/dev/null"]

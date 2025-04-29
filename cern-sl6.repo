@@ -1,0 +1,12 @@
+[sl6x]
+name=Scientific Linux 6x - $basearch
+baseurl=https://linuxsoft.cern.ch/cern/slc6X/$basearch/yum/os/
+enabled=1
+gpgcheck=0
+
+[sl6updates]
+name=Scientific Linux 6x Updates - $basearch
+baseurl=http://linuxsoft.cern.ch/cern/slc6X/$basearch/yum/updates/
+enabled=1
+enabled=1
+gpgcheck=0
