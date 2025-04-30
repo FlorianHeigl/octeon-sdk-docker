@@ -1,11 +1,12 @@
 #FROM sl:6
-FROM quay.io/pypa/manylinux2010_x86_64
+FROM quay.io/pypa/manylinux2010_x86_64 AS sl6-updated
 
 # switch over to archive repo
 RUN rm /etc/yum.repos.d/*.repo
 COPY cern-sl6.repo /etc/yum.repos.d
 RUN yum makecache fast
 
+FROM sl6-updated AS sl6-packaging
 # install perl for use by env-setup
 RUN yum -y install perl 
 # install helpers (screen for console wrapping)
@@ -22,6 +23,11 @@ RUN yum -y install https://rpmfind.net/linux/dag/redhat/el6/en/x86_64/dag/RPMS/p
 
 # kernel build deps
 RUN yum -y install bc libuuid-devel ncurses-devel uuid-devel wget
+
+# install's done
+RUN yum clean all
+
+FROM sl6-packaging AS octeon-sdk-env
 # das muss an einen SDK pfad, was tun?
 #  buildtarget ordner
 # wget -O /usr/local/octeon-sdk/linux/embedded_rootfs/storage/linuxptp-1.7.1.tgz 'https://master.dl.sourceforge.net/project/linuxptp/v1.7/linuxptp-1.7.1.tgz?viasf=1'
@@ -29,8 +35,6 @@ RUN yum -y install bc libuuid-devel ncurses-devel uuid-devel wget
 # /usr/local/octeon-sdk/linux/embedded_rootfs/pkg_makefiles/linuxptp.mk
 
 
-# install's done
-RUN yum clean all
 
 # /tftpboot sollte reingemounted werden
 RUN mkdir /tftpboot
