@@ -3,7 +3,8 @@ default:
   services:
     - docker:20.10.16-dind
   before_script:
-  - until docker info; do echo 'waiting for docker daemon start'; sleep 1; done
+  #- until docker info; do echo 'waiting for docker daemon start'; sleep 1; done
+  - sleep 15
 
   tags:
     - docker
