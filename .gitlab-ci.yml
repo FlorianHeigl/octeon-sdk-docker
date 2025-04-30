@@ -48,4 +48,13 @@ test2:
     - docker pull $CONTAINER_TEST_IMAGE
     - docker run -e CI_JOB_TOKEN="${CI_JOB_TOKEN}" $CONTAINER_TEST_IMAGE /build/scripts/pull.sh
 
+store"
 
+release-image:
+  stage: release
+  script:
+    - docker pull $CONTAINER_TEST_IMAGE
+    - docker tag $CONTAINER_TEST_IMAGE $CONTAINER_RELEASE_IMAGE
+    - docker push $CONTAINER_RELEASE_IMAGE
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
