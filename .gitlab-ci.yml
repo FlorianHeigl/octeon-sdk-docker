@@ -40,3 +40,11 @@ test1:
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
     - docker pull $CONTAINER_TEST_IMAGE
     - docker run $CONTAINER_TEST_IMAGE /bin/true
+
+test2:
+  stage: test
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
+    - docker pull $CONTAINER_TEST_IMAGE
+    - docker run $CONTAINER_TEST_IMAGE  git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.int.tinker.site/octeon/octeon-sdk-docker.git
+
