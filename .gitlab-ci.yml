@@ -3,9 +3,8 @@ default:
   services:
     - docker:20.10.16-dind
   before_script:
-    # there is no openssl in the crap image
-    #- openssl s_client -showcerts -connect $CI_REGISTRY -servername $CI_REGISTRY  </dev/null | sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > /root/.docker/ca.pem
-    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
+  - until docker info; do sleep 1; done
+
   tags:
     - docker
 
@@ -26,7 +25,8 @@ variables:
 build:
   stage: build
   script:
-    - echo "$CI_SERVER_TLS_CA_FILE" > /certs/client/ca.pem
+    - find /certs
+    - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
     - docker build --pull -t $CONTAINER_TEST_IMAGE .
     - docker push $CONTAINER_TEST_IMAGE
      
