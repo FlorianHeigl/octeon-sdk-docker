@@ -56,4 +56,5 @@ ENV OCTEON_MODEL=CN23XX
 # No point in attaching to console since it will die on oct-remote-reset
 #CMD [ "/usr/local/octeon-sdk/bin/oct-remote-console", "0" ]
 #ENTRYPOINT ["tail", "-f", "/dev/null"]
-ENTRYPOINT ["sleep", "30"]
+ENTRYPOINT ["/bin/bash", "-c" ]
+CMD ["echo", "success"]
