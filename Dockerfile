@@ -13,7 +13,7 @@ RUN yum -y install perl
 RUN yum -y install pciutils strace screen
 
 # fuer uboot und einige andere sachen
-RUN yum -y install gcc libgnat gcc-gnat libmudflap-devel libgcc cpp gcc-c++ libgnat-devel libmudflap libstdc++-docs libstdc++ libgomp libstdc++-devel
+RUN yum -y install gcc libgnat gcc-gnat libmudflap-devel libgcc cpp gcc-c++ libgnat-devel libmudflap libstdc++-docs libstdc++ libgomp libstdc++-devel ccache
 
 # fuer embedded rootfs (buildroot-a-like)
 RUN yum -y install e2fsprogs flex flex-devel xz-lzma-compat dosfstools
