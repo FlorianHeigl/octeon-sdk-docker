@@ -3,7 +3,8 @@ default:
   services:
     - docker:20.10.16-dind
   before_script:
-    - echo "$CI_SERVER_TLS_CA_FILE" > /etc/ssl/certs/ca-gitlab.int.tinker.site.crt || exit
+    # https://gitlab.com/gitlab-org/gitlab-runner/-/issues/27384
+    - sleep 30
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
   tags:
     - docker
