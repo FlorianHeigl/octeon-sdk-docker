@@ -3,8 +3,7 @@ default:
   services:
     - docker:20.10.16-dind
   before_script:
-    # https://gitlab.com/gitlab-org/gitlab-runner/-/issues/27384
-    - sleep 30
+    - openssl s_client -showcerts -connect $CI_REGISTRY -servername $CI_REGISTRY  </dev/null | sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > /root/.docker/ca.pem
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
   tags:
     - docker
