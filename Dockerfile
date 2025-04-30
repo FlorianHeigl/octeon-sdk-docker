@@ -44,6 +44,8 @@ ENV PATH="$PATH:/usr/local/Cavium_Networks/host/bin"
 # load recent firmware files
 # not possible for main image without already having a build
 #COPY firmware /root/firmware
+RUN mkdir /build
+COPY scripts/pull.sh /build/scripts/pull.sh
 
 ENV OCTEON_REMOTE_PROTOCOL=PCI:0
 ENV OCTEON_ROOT=/usr/local/octeon-sdk
