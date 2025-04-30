@@ -54,6 +54,7 @@ ENV OCTEON_MODEL=CN23XX
 # das alles dann am besten in screenrc haben, und wirklich einen screen dockern
 
 # kernel buld braucht CFLAGS=-D_GNU_SOURCE - auch in SL6
+ENV CFLAGS=-D_GNU_SOURCE
 
 # No point in attaching to console since it will die on oct-remote-reset
 #CMD [ "/usr/local/octeon-sdk/bin/oct-remote-console", "0" ]
