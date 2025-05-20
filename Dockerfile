@@ -22,7 +22,8 @@ RUN yum -y install e2fsprogs flex flex-devel xz-lzma-compat dosfstools
 RUN yum -y install https://rpmfind.net/linux/dag/redhat/el6/en/x86_64/dag/RPMS/pigz-2.1.6-1.el6.rf.x86_64.rpm
 
 # kernel build deps
-RUN yum -y install bc libuuid-devel ncurses-devel uuid-devel wget
+# sudo is installed and used by some scripts, but we _do_ run as root already
+RUN yum -y install bc libuuid-devel ncurses-devel uuid-devel sudo wget
 
 # install's done
 RUN yum clean all
@@ -51,6 +52,7 @@ ENV PATH="$PATH:/usr/local/Cavium_Networks/host/bin"
 RUN mkdir /build
 COPY scripts/pull.sh /build/scripts/pull.sh
 
+# This enables hardware access if a card was passed through
 ENV OCTEON_REMOTE_PROTOCOL=PCI:0
 ENV OCTEON_ROOT=/usr/local/octeon-sdk
 ENV OCTEON_MODEL=CN23XX
