@@ -18,10 +18,12 @@ RUN yum -y install gcc libgnat gcc-gnat libmudflap-devel libgcc cpp gcc-c++ libg
 # fuer embedded rootfs (buildroot-a-like)
 RUN yum -y install e2fsprogs flex flex-devel xz-lzma-compat dosfstools
 # fuer diskimage etc.
-# pigz
+# pigz und ccache, falls er nicht schon installiert ist (und so ist es wohl)
 RUN yum -y install https://rpmfind.net/linux/dag/redhat/el6/en/x86_64/dag/RPMS/pigz-2.1.6-1.el6.rf.x86_64.rpm
+RUN yum -y install ftp://ftp.icm.edu.pl/vol/rzm6/pbone/ftp5.gwdg.de/pub/opensuse/repositories/home:/netway:/epel/CentOS_6/x86_64/ccache-3.3.4-2.4.nw.el6.x86_64.rpm
 
-# kernel build deps
+
+# kernel
 # sudo is installed and used by some scripts, but we _do_ run as root already
 RUN yum -y install bc libuuid-devel ncurses-devel uuid-devel sudo wget
 
