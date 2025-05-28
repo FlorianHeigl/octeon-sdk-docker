@@ -20,8 +20,11 @@ variables:
   # Use TLS https://docs.gitlab.com/ee/ci/docker/using_docker_build.html#tls-enabled
   DOCKER_HOST: tcp://docker:2376
   DOCKER_TLS_VERIFY: 1
-  #DOCKER_TLS_CERTDIR: "/certs"
-  #DOCKER_CERT_PATH: "/certs/client"
+  DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_CERT_PATH: "/certs/client"
+#2025-05-28T04:10:33.258810376Z /certs/server/cert.pem: OK
+#2025-05-28T04:10:34.722068502Z /certs/client/cert.pem: OK
+
   CONTAINER_TEST_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
   CONTAINER_RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
 
