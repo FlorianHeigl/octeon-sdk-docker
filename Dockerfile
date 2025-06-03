@@ -21,6 +21,8 @@ RUN yum -y install dosfstools e2fsprogs flex flex-devel gettext perl-IPC-Cmd xz-
 # pigz und ccache, falls er nicht schon installiert ist (und so ist es wohl)
 RUN yum -y install https://rpmfind.net/linux/dag/redhat/el6/en/x86_64/dag/RPMS/pigz-2.1.6-1.el6.rf.x86_64.rpm
 RUN yum -y install ftp://ftp.icm.edu.pl/vol/rzm6/pbone/ftp5.gwdg.de/pub/opensuse/repositories/home:/netway:/epel/CentOS_6/x86_64/ccache-3.3.4-2.4.nw.el6.x86_64.rpm
+# fuer iputils
+RUN yum -y install https://dl.fedoraproject.org/pub/archive/epel/6/x86_64/Packages/n/ninja-build-1.7.2-3.el6.x86_64.rpm
 
 
 # kernel
