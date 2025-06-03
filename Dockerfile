@@ -16,7 +16,7 @@ RUN yum -y install pciutils strace screen
 RUN yum -y install gcc libgnat gcc-gnat libmudflap-devel libgcc cpp gcc-c++ libgnat-devel libmudflap libstdc++-docs libstdc++ libgomp libstdc++-devel ccache
 
 # fuer embedded rootfs (buildroot-a-like)
-RUN yum -y install dosfstools e2fsprogs flex flex-devel gettext libmnl-devel perl-IPC-Cmd xz-lzma-compat
+RUN yum -y install dosfstools e2fsprogs flex flex-devel gettext perl-IPC-Cmd xz-lzma-compat
 # fuer diskimage etc.
 # pigz und ccache, falls er nicht schon installiert ist (und so ist es wohl)
 RUN yum -y install https://rpmfind.net/linux/dag/redhat/el6/en/x86_64/dag/RPMS/pigz-2.1.6-1.el6.rf.x86_64.rpm
