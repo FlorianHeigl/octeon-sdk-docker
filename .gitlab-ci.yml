@@ -1,10 +1,15 @@
 default:
-  image: docker:20.10.16
+  image: docker:29.0.2
   services:
-    - docker:20.10.16-dind
+  - docker:29.0.2-dind
   before_script:
   #- until docker info; do echo 'waiting for docker daemon start'; sleep 1; done
-  - sleep 15
+  - mkdir -p $HOME/.docker/
+  - 'echo "{ \"proxies\": { \"default\": { \"httpProxy\": \"$HTTP_PROXY\", \"htt
+psProxy\": \"$HTTPS_PROXY\", \"noProxy\": \"$NO_PROXY\" } } }" > $HOME/.docker/c
+onfig.json'
+  - sleep 5; until docker info; do echo 'waiting for docker daemon start'; done
+
 
   tags:
     - docker
